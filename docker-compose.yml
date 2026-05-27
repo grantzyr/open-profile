@@ -1,0 +1,21 @@
+services:
+  app:
+    container_name: open-profile-app
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=development
+      # Reliable file watching / HMR through the bind mount
+      - WATCHPACK_POLLING=true
+    volumes:
+      - .:/app
+      # Keep container-built node_modules and .next out of the host bind mount
+      - /app/node_modules
+      - /app/.next
+    # Re-sync deps, drop Turbopack's persistent dev cache (it can corrupt across
+    # container restarts -> "Failed to restore task data" 500s), then run dev.
+    # bun = package manager; node = Next.js runtime (via the next binary).
+    command: sh -c "bun install && rm -rf .next/dev && bunx next dev -H 0.0.0.0"

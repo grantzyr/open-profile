@@ -1,0 +1,14 @@
+[
+  {
+    "date": "replace me",
+    "content": "replace me",
+    "pubIds": ["replace-me"],
+    "details": "replace me"
+  },
+  {
+    "date": "replace me",
+    "content": "replace me",
+    "url": "https://example.com",
+    "details": "replace me"
+  }
+]
